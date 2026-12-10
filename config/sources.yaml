@@ -1,0 +1,66 @@
+# Конфигурация поиска и источников для дайджеста Butcher Hero
+
+game:
+  primary_name: "Butcher Hero"
+  # Расширенный список названий и механик для поиска шире заданного списка авторов
+  search_queries:
+    - "Butcher Hero"
+    - "Butcher Hero Hook'n'Chew"
+    - "Butcher Hero Monster Idle RPG"
+    - "Butcher Hero Soul Graph"
+    - "Butcher Hero Adaptive Gluttony"
+  # Позитивные маркеры контекста (подтверждают, что речь о нужной игре)
+  positive_markers:
+    - "butcher hero"
+    - "hook'n'chew"
+    - "hook n chew"
+    - "multicast"
+    - "soul graph"
+    - "adaptive gluttony"
+    - "shroomvale"
+    - "meadowlands"
+    - "vampire's sanctum"
+    - "idle rpg"
+  # Маркеры одноимённых / посторонних игр для отсева ложных совпадений
+  disambiguation_exclude_terms:
+    - "dota 2"
+    - "pudge"
+    - "diablo"
+    - "hero wars"
+    - "butcher's bridge"
+    - "overwatch"
+    - "dead by daylight"
+
+sources:
+  reddit:
+    enabled: true
+    mode: live # live | saved
+    subreddits:
+      - ButcherHero_HooknChew
+      - ButcherHeroOfficial
+      - incremental_games
+      - AndroidGaming
+      - iosgaming
+    limit_per_query: 15
+    fetch_comments: true
+
+  youtube:
+    enabled: true
+    mode: live # RSS / search
+    # Можно добавить конкретные каналы авторов или полагаться на поиск
+    channel_rss_urls: []
+    search_rss_enabled: true
+
+  web:
+    enabled: true
+    mode: live # Steam News + прямые RSS + SearXNG (если запущен локально)
+    rss_urls: []
+    searxng_url: "http://localhost:8080/search"
+    steam_app_id: 4744010
+
+  x:
+    enabled: true
+    # X (Twitter) в базовой конфигурации работает на сохранённых данных из-за ограничений API,
+    # но поддерживает внешний RSS-мост (например, Nitter/RSSHub) при указании rss_bridge_url.
+    mode: saved
+    rss_bridge_url: ""

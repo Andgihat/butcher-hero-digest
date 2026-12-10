@@ -1,0 +1,149 @@
+[
+  {
+    "external_id": "studio_patch_084",
+    "platform": "web",
+    "item_type": "article",
+    "title": "Butcher Hero: Patch 0.8.4 — Vampire's Sanctum Balance & Soul Graph Fixes",
+    "url": "https://multicastgames.com/news/butcher-hero-patch-0-8-4",
+    "author": "Multicast Games",
+    "author_handle": "@multicastgames",
+    "source_domain": "multicastgames.com",
+    "published_at": "2026-12-10T09:00:00Z",
+    "content": "Официальный патчноут 0.8.4: снижено ХП элитных мобов в Vampire's Sanctum на 15%, исправлен расчёт урона Soul Graph на 4-м узле и добавлен новый сундук с амулетами.",
+    "topic_hint": "patch_0_8_4"
+  },
+  {
+    "external_id": "x_mirror_patch_084",
+    "platform": "x",
+    "item_type": "discussion",
+    "title": "RT @multicastgames: Patch 0.8.4 is live! Vampire's Sanctum Balance & Soul Graph Fixes",
+    "url": "https://x.com/idle_news_bot/status/2001001",
+    "author": "Idle News Bot",
+    "author_handle": "@idle_news_bot",
+    "published_at": "2026-12-10T09:15:00Z",
+    "content": "Официальный патчноут 0.8.4: снижено ХП элитных мобов в Vampire's Sanctum на 15%, исправлен расчёт урона Soul Graph на 4-м узле.",
+    "referenced_url": "https://multicastgames.com/news/butcher-hero-patch-0-8-4",
+    "referenced_text": "Официальный патчноут 0.8.4: снижено ХП элитных мобов в Vampire's Sanctum на 15%, исправлен расчёт урона Soul Graph на 4-м узле и добавлен новый сундук с амулетами.",
+    "is_repost_only": true,
+    "topic_hint": "patch_0_8_4"
+  },
+  {
+    "external_id": "yt_review_patch_084",
+    "platform": "youtube",
+    "item_type": "video",
+    "title": "Butcher Hero 0.8.4 — Реально ли пофиксили Soul Graph? Тесты на Vampire's Sanctum",
+    "url": "https://www.youtube.com/watch?v=oWLP3MzjNSA",
+    "author": "HookMaster Plays",
+    "author_handle": "@hookmasterplays",
+    "published_at": "2026-12-10T12:30:00Z",
+    "content": "Разобрал свежий патч 0.8.4 от Multicast Games. По факту ХП элитников в Vampire's Sanctum действительно упало на 15%, но 4-й узел Soul Graph всё ещё сбрасывает бонус скорости атаки после телепорта на остров. Для фарма лучше пока брать амулет Кровавого Крюка.",
+    "image_urls": [
+      "https://i.ytimg.com/vi/oWLP3MzjNSA/hqdefault.jpg"
+    ],
+    "referenced_url": "https://multicastgames.com/news/butcher-hero-patch-0-8-4",
+    "topic_hint": "patch_0_8_4_review"
+  },
+  {
+    "external_id": "reddit_tower_debate",
+    "platform": "reddit",
+    "item_type": "discussion",
+    "title": "Shroomvale boss scaling & Soul Graph soft-cap after 40th floor — intended or bug?",
+    "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1xfi2ki/new_update/",
+    "author": "u/MeatHookEnjoyer",
+    "published_at": "2026-12-08T18:00:00Z",
+    "content": "После 40-й волны в Shroomvale урон босса растёт экспоненциально, и билд через Adaptive Gluttony перестаёт пробивать щит.",
+    "comments": [
+      {
+        "author": "u/GluttonyMath",
+        "text": "Проверил формулу на 42-м этаже: дело не в ХП босса, а в том, что стаки Adaptive Gluttony перестают перемножаться с критом после 500 поглощений.",
+        "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1xfi2ki/new_update/",
+        "created_utc": 1796910000.0
+      },
+      {
+        "author": "u/IdleGrinder99",
+        "text": "Подтверждаю, через крит-билд с топором из Candyland проходится в 2 раза быстрее, чем через чистое поглощение.",
+        "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1vhsli0/how_to_kill_hundreds_to_thousands_of_golems_in_a/",
+        "created_utc": 1796917200.0
+      }
+    ],
+    "topic_hint": "shroomvale_scaling"
+  },
+  {
+    "external_id": "x_tower_debate",
+    "platform": "x",
+    "item_type": "discussion",
+    "title": "Anyone else stuck at Shroomvale 40+ in Butcher Hero?",
+    "url": "https://www.reddit.com/r/ButcherHero_HooknChew/comments/1wlmt8u/tips_to_get_better_in_butcher_hero/",
+    "author": "Dan (@roguelike_dan)",
+    "author_handle": "@roguelike_dan",
+    "published_at": "2026-12-10T11:20:00Z",
+    "content": "В Butcher Hero на Shroomvale 40+ стаки Adaptive Gluttony упираются в потолок, зато топор из Candyland с критами спокойно закрывает босса. Похоже на скрытый софткап.",
+    "topic_hint": "shroomvale_scaling"
+  },
+  {
+    "external_id": "web_guide_chests",
+    "platform": "web",
+    "item_type": "guide",
+    "title": "Butcher Hero: All Hidden Chest Locations in Meadowlands & Candyland",
+    "url": "https://www.youtube.com/watch?v=T-inugKJx2k",
+    "author": "MobileGamerHub",
+    "source_domain": "youtube.com",
+    "published_at": "2026-12-10T07:45:00Z",
+    "content": "",
+    "is_title_only": true,
+    "topic_hint": "hidden_chests_guide"
+  },
+  {
+    "external_id": "dota_pudge_false_positive",
+    "platform": "reddit",
+    "item_type": "guide",
+    "title": "Butcher Hero Guide — Dota 2 Pudge Mid Lane Hook Mechanics 7.37",
+    "url": "https://www.reddit.com/r/DotA2/comments/1xyz999/butcher_hero_guide_pudge/",
+    "author": "u/DotaMidPlayer",
+    "published_at": "2026-12-10T10:00:00Z",
+    "content": "Best Pudge Butcher hero item build in Dota 2 patch 7.37: Blink Dagger and Aghanim.",
+    "topic_hint": "unrelated_dota"
+  },
+  {
+    "external_id": "live_yt_dsjgh0",
+    "platform": "youtube",
+    "item_type": "video",
+    "title": "Butcher Hero: Monster Idle RPG — Tutorial Gameplay Walkthrough Part 3: Farm, Leveling",
+    "url": "https://www.youtube.com/watch?v=DSJGh0-0S5o",
+    "author": "youtube.com",
+    "source_domain": "youtube.com",
+    "published_at": "2026-12-10T19:30:00Z",
+    "content": "Геймплейный туториал по игре Butcher Hero: Monster Idle RPG. Часть 3 серии прохождения, посвящённая фарму ресурсов и прокачке персонажа на мобильных платформах.",
+    "image_urls": [
+      "https://i.ytimg.com/vi/DSJGh0-0S5o/hqdefault.jpg"
+    ],
+    "topic_hint": "live_yt_walkthrough_3"
+  },
+  {
+    "external_id": "live_yt_gzjauj",
+    "platform": "youtube",
+    "item_type": "video",
+    "title": "Геймплей Butcher Hero: прохождение зоны 8 Shroomvale (часть 8)",
+    "url": "https://www.youtube.com/watch?v=GzjAujfyCGg",
+    "author": "youtube.com",
+    "source_domain": "youtube.com",
+    "published_at": "2026-12-10T18:15:00Z",
+    "content": "Прохождение 8-й зоны Shroomvale в Butcher Hero: Monster Idle RPG — разбор врагов, боссов и темпа прокачки.",
+    "image_urls": [
+      "https://i.ytimg.com/vi/GzjAujfyCGg/hqdefault.jpg"
+    ],
+    "topic_hint": "live_yt_shroomvale_8"
+  },
+  {
+    "external_id": "live_web_appmagic",
+    "platform": "web",
+    "item_type": "article",
+    "title": "Butcher Hero: Idle RPG с цепным крючком для притягивания и поедания монстров",
+    "url": "https://appmagic.rocks/google-play/butcher-hero-%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C-rpg/com.multicastgames.butcher/?hl=en",
+    "author": "appmagic.rocks",
+    "source_domain": "appmagic.rocks",
+    "published_at": "2026-12-10T16:00:00Z",
+    "content": "Карточка и аналитика мобильного релиза Butcher Hero: Idle RPG Games от Multicast Games на AppMagic.",
+    "topic_hint": "live_appmagic_release"
+  }
+]

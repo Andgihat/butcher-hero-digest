@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if is_running %}
+  <meta http-equiv="refresh" content="5">
+  {% endif %}
+  <title>Butcher Hero · Ежедневный дайджест</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <p class="eyebrow">Multicast Games · Дайджест</p>
+        <h1>Дайджест Butcher Hero</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="mode-pill mode-{{ mode }}">{{ 'ДЕМО' if mode == 'demo' else 'LIVE' }}</span>
+        <form method="post" action="/run-now" onsubmit="const b=this.querySelector('button'); b.disabled=true; b.textContent='Запуск...';">
+          <button type="submit" class="btn-primary" {% if is_running %}disabled{% endif %}>
+            {{ 'Идёт сбор...' if is_running else 'Обновить сейчас' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-content">
+    {% if is_running %}
+    <section class="status-panel status-info">
+      <div class="progress-row">
+        <span class="spinner" aria-hidden="true"></span>
+        <div>
+          <p class="status-msg" style="margin:0;">{{ run_stage or 'Идёт сбор и анализ публикаций...' }}</p>
+          <p class="muted" style="margin:2px 0 0; font-size:12px;">Страница обновляется автоматически каждые 5 секунд.</p>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+    {% if latest_run %}
+    <section class="status-panel {% if latest_run.overall_status == 'partial_failure' %}status-warn{% elif latest_run.overall_status == 'no_new_items' %}status-info{% else %}status-ok{% endif %}">
+      <div class="status-header">
+        <div>
+          <strong>Последняя проверка:</strong> {{ latest_run.finished_at[:19].replace('T', ' ') }} UTC
+          <span class="muted">· режим: {{ latest_run.mode }}</span>
+        </div>
+        <div class="status-stats">
+          Новых карточек: <strong>{{ latest_run.new_cards_count }}</strong> ·
+          Отсеяно студии: <strong>{{ latest_run.excluded_studio_count }}</strong> ·
+          Одноимённых игр: <strong>{{ latest_run.excluded_unrelated_count }}</strong>
+        </div>
+      </div>
+
+      {% if latest_run.overall_status == 'no_new_items' %}
+      <p class="status-msg">Новых публикаций нет — все включённые источники проверены успешно.</p>
+      {% endif %}
+
+      {% if not latest_run.ai_quota_ok %}
+      <p class="status-alert">
+        ⚠ {% if 'квота' in latest_run.ai_error.lower() or '429' in latest_run.ai_error %}Квота ИИ исчерпана:{% else %}Сбой запроса к ИИ:{% endif %}
+        {{ latest_run.ai_error }} Предыдущие данные сохранены.
+      </p>
+      {% endif %}
+
+      <div class="source-chips">
+        {% for src in latest_run.source_statuses %}
+        <span class="chip {% if src.status == 'error' %}chip-err{% else %}chip-ok{% endif %}" title="{{ src.error_message }}">
+          {{ src.source }} ({{ src.mode }}):
+          {% if src.status == 'error' %}ошибка{% else %}{{ src.items_found }}{% endif %}
+        </span>
+        {% endfor %}
+      </div>
+
+      {% for src in latest_run.source_statuses if src.status == 'error' %}
+      <p class="status-alert">⚠ Источник <strong>{{ src.source }}</strong> не удалось проверить: {{ src.error_message }}</p>
+      {% endfor %}
+    </section>
+    {% else %}
+    <section class="status-panel status-info">
+      <p class="status-msg">Дайджест ещё не запускался. Нажмите «Обновить сейчас», чтобы собрать выпуск.</p>
+    </section>
+    {% endif %}
+
+    <section class="controls">
+      <div class="archive-bar">
+        <span class="control-label">Архив выпусков:</span>
+        <div class="date-pills">
+          {% for d in dates %}
+          <a href="/?date={{ d.date }}{% if active_type %}&item_type={{ active_type }}{% endif %}"
+             class="pill {% if d.date == active_date %}pill-active{% endif %}">
+            {{ d.date }} ({{ d.count }})
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <a href="/?{% if active_date %}date={{ active_date }}{% endif %}" class="pill {% if not active_type %}pill-active{% endif %}">Все</a>
+        <a href="/?{% if active_date %}date={{ active_date }}&{% endif %}item_type=discussion" class="pill {% if active_type == 'discussion' %}pill-active{% endif %}">Обсуждения</a>
+        <a href="/?{% if active_date %}date={{ active_date }}&{% endif %}item_type=video" class="pill {% if active_type == 'video' %}pill-active{% endif %}">Видео</a>
+        <a href="/?{% if active_date %}date={{ active_date }}&{% endif %}item_type=guide" class="pill {% if active_type == 'guide' %}pill-active{% endif %}">Гайды</a>
+        <a href="/?{% if active_date %}date={{ active_date }}&{% endif %}item_type=article" class="pill {% if active_type == 'article' %}pill-active{% endif %}">Статьи</a>
+        <a href="/?{% if active_date %}date={{ active_date }}&{% endif %}item_type=official_review" class="pill {% if active_type == 'official_review' %}pill-active{% endif %}">Разборы патчей</a>
+      </div>
+
+      <details class="studio-settings">
+        <summary>Настроить исключения студии (официальные каналы и домены)</summary>
+        <form method="post" action="/studio-channels" class="studio-form">
+          <label>
+            Домены (через запятую)
+            <input type="text" name="domains" value="{{ studio.domains | join(', ') }}">
+          </label>
+          <label>
+            Reddit-аккаунты студии
+            <input type="text" name="reddit_authors" value="{{ studio.reddit.authors | join(', ') }}">
+          </label>
+          <label>
+            YouTube-каналы / авторы
+            <input type="text" name="youtube_authors" value="{{ studio.youtube.authors | join(', ') }}">
+          </label>
+          <label>
+            X (Twitter) хэндлы
+            <input type="text" name="x_handles" value="{{ studio.x.handles | join(', ') }}">
+          </label>
+          <label>
+            Steam-издатели
+            <input type="text" name="steam_publishers" value="{{ studio.steam.publishers | join(', ') }}">
+          </label>
+          <button type="submit" class="btn-secondary">Сохранить список</button>
+        </form>
+      </details>
+
+      <details class="studio-settings">
+        <summary>Настроить ИИ-провайдера и модель ({{ ai_provider }} · {{ ai_model }})</summary>
+        <form method="post" action="/ai-settings" class="studio-form">
+          <label>
+            Режим сбора
+            <select name="digest_mode" class="form-select">
+              <option value="live" {% if mode == 'live' %}selected{% endif %}>live (открытые источники)</option>
+              <option value="demo" {% if mode == 'demo' %}selected{% endif %}>demo (сохранённые данные)</option>
+            </select>
+          </label>
+          <label>
+            Провайдер ИИ
+            <select name="ai_provider" class="form-select">
+              <option value="openrouter" {% if ai_provider == 'openrouter' %}selected{% endif %}>OpenRouter (:free)</option>
+              <option value="gemini" {% if ai_provider == 'gemini' %}selected{% endif %}>Gemini API (Free Tier)</option>
+              <option value="openai_compatible" {% if ai_provider == 'openai_compatible' %}selected{% endif %}>Qwen / Ollama / OpenAI-compatible</option>
+              <option value="demo" {% if ai_provider == 'demo' %}selected{% endif %}>Demo (без API-ключа)</option>
+            </select>
+          </label>
+          <label>
+            Модель
+            <input type="text" name="ai_model" list="model-presets" value="{{ ai_model }}" placeholder="google/gemma-4-31b-it:free">
+            <datalist id="model-presets">
+              <option value="google/gemma-4-31b-it:free">
+              <option value="openrouter/free">
+              <option value="nvidia/nemotron-3-ultra-550b-a55b:free">
+              <option value="gemini-2.5-flash">
+              <option value="qwen-turbo">
+            </datalist>
+          </label>
+          <label>
+            API-ключ ({{ 'ключ сохранён' if ai_has_key else 'не задан' }})
+            <input type="password" name="api_key" value="" placeholder="Введите новый ключ или оставьте пустым">
+          </label>
+          <label style="grid-column: 1 / -1;">
+            Base URL (только для Qwen / Ollama / OpenAI-compatible)
+            <input type="text" name="ai_base_url" value="{{ ai_base_url }}" placeholder="https://dashscope-intl.aliyuncs.com/compatible-mode/v1">
+          </label>
+          <button type="submit" class="btn-secondary">Сохранить настройки ИИ</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="cards-grid">
+      {% for card in cards %}
+      <article class="card">
+        {% if card.image_url %}
+        <img src="{{ card.image_url }}" alt="{{ card.headline }}" class="card-cover" loading="lazy" onerror="this.style.display='none'">
+        {% endif %}
+        <div class="card-meta">
+          {% set type_labels = {'discussion': 'Обсуждение', 'video': 'Видео', 'guide': 'Гайд', 'article': 'Статья', 'review': 'Обзор'} %}
+          <span class="badge badge-type">{{ type_labels.get(card.item_type, card.item_type) }}</span>
+          {% for p in card.platforms %}
+          <span class="badge badge-platform">{{ p }}</span>
+          {% endfor %}
+          {% if card.source_mode == 'live' %}
+          <span class="badge badge-live">Получено вживую</span>
+          {% elif card.source_mode == 'mixed' %}
+          <span class="badge badge-saved">Вживую + демо</span>
+          {% else %}
+          <span class="badge badge-saved">Сохранённые данные</span>
+          {% endif %}
+          {% if card.discusses_official %}
+          <span class="badge badge-official">Разбор патча студии</span>
+          {% endif %}
+          {% if card.is_title_only %}
+          <span class="badge badge-warn">Только заголовок</span>
+          {% endif %}
+          {% if card.is_thread_update %}
+          <span class="badge badge-update">Новые аргументы в ветке</span>
+          {% endif %}
+          {% if card.platforms|length > 1 %}
+          <span class="badge badge-multi">Несколько площадок</span>
+          {% endif %}
+        </div>
+
+        <h2 class="card-title">{{ card.headline }}</h2>
+        <p class="card-sub">
+          Авторы: <strong>{{ card.authors | join(', ') }}</strong> ·
+          {{ card.published_at[:10] }}
+        </p>
+
+        <p class="card-summary">{{ card.summary }}</p>
+
+        {% if card.author_addition %}
+        <div class="callout-addition">
+          <strong>Что добавил автор:</strong>
+          <p>{{ card.author_addition }}</p>
+        </div>
+        {% endif %}
+
+        {% if card.facts or card.opinions_and_bugs %}
+        <div class="split-notes">
+          {% if card.facts %}
+          <div class="notes-block notes-facts">
+            <h3>Подтверждённые факты</h3>
+            <ul>
+              {% for f in card.facts %}
+              <li>{{ f }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if card.opinions_and_bugs %}
+          <div class="notes-block notes-opinions">
+            <h3>Мнения и сообщения об ошибках</h3>
+            <ul>
+              {% for o in card.opinions_and_bugs %}
+              <li>{{ o }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="card-links">
+          {% for lnk in card.links %}
+          <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" class="ext-link">
+            {{ lnk.label }} ↗
+          </a>
+          {% endfor %}
+        </div>
+      </article>
+      {% else %}
+      <div class="empty-state">
+        <p>Карточек по выбранному фильтру пока нет.</p>
+      </div>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

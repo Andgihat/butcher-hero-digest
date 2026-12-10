@@ -1,0 +1,10 @@
+[project]
+name = "butcher-hero-digest"
+version = "0.1.0"
+description = "Daily external publications and discussions digest for Butcher Hero (Multicast Games)"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,49 @@
+# Настраиваемый список официальных каналов, доменов и аккаунтов Multicast Games и Butcher Hero.
+# Посты с этих ресурсов, их зеркала и перепосты без нового авторского материала исключаются.
+
+domains:
+  - multicastgames.com
+  - www.multicastgames.com
+  - butcherhero.ru
+  - www.butcherhero.ru
+  - butcher-hero.com
+  - www.butcher-hero.com
+
+reddit:
+  authors:
+    - MulticastGames
+    - Multicast_Games
+    - ButcherHeroOfficial
+    - ButcherHeroDev
+  subreddits:
+    # Официальный сабреддит может использоваться студией для анонсов;
+    # при этом посты от обычных игроков там можно оставлять, если фильтровать по авторам,
+    # либо исключать весь сабреддит, если он считается официальным каналом:
+    official_announcement_flairs:
+      - Official
+      - Patch Notes
+      - Devlog
+      - Announcement
+
+youtube:
+  channel_ids:
+    - UC_multicast_games_official
+  handles:
+    - "@multicastgames"
+    - "@butcherhero"
+  authors:
+    - "Multicast Games"
+    - "Butcher Hero Official"
+
+x:
+  handles:
+    - "@multicastgames"
+    - "@butcherhero"
+    - "@butcherherogame"
+
+steam:
+  publishers:
+    - "Multicast Games"
+  official_event_types:
+    - "Patchnotes"
+    - "Official Announcement"
