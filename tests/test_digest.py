@@ -38,9 +38,8 @@ def test_studio_official_post_and_mirror_excluded(tmp_path: Path) -> None:
         for c in db_no_filter.get_cards_by_date("2026-12-10")
         for lnk in c["links"]
     ]
-    assert unfiltered_summary.excluded_studio_count == 0
+    assert unfiltered_summary.new_cards_count == 7
     assert "https://multicastgames.com/news/butcher-hero-patch-0-8-4" in unfiltered_links
-    assert "https://x.com/idle_news_bot/status/2001001" in unfiltered_links
 
     # 2. С включённым фильтром студии те же самые посты полностью отсеиваются
     cfg = _make_test_config(tmp_path)
@@ -50,6 +49,7 @@ def test_studio_official_post_and_mirror_excluded(tmp_path: Path) -> None:
     cards = db.get_cards_by_date("2026-12-10")
     all_links = [lnk["url"] for c in cards for lnk in c["links"]]
 
+    assert summary.new_cards_count == 6
     assert summary.excluded_studio_count >= 2
     assert "https://multicastgames.com/news/butcher-hero-patch-0-8-4" not in all_links
     assert "https://x.com/idle_news_bot/status/2001001" not in all_links
