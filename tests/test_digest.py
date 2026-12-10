@@ -25,6 +25,24 @@ def _make_test_config(tmp_path: Path) -> AppConfig:
 
 def test_studio_official_post_and_mirror_excluded(tmp_path: Path) -> None:
     """Официальный пост студии и его пустой перепост/зеркало должны исключаться."""
+    # 1. Без фильтра студии эти посты реально попадают в дайджест
+    cfg_no_filter = _make_test_config(tmp_path)
+    cfg_no_filter.db_path = tmp_path / "no_filter.db"
+    cfg_no_filter.studio_channels = {}
+    db_no_filter = DigestDB(cfg_no_filter.db_path)
+    unfiltered_summary = run_digest_pipeline(
+        cfg_no_filter, db_no_filter, demo=True, digest_date="2026-12-10"
+    )
+    unfiltered_links = [
+        lnk["url"]
+        for c in db_no_filter.get_cards_by_date("2026-12-10")
+        for lnk in c["links"]
+    ]
+    assert unfiltered_summary.excluded_studio_count == 0
+    assert "https://multicastgames.com/news/butcher-hero-patch-0-8-4" in unfiltered_links
+    assert "https://x.com/idle_news_bot/status/2001001" in unfiltered_links
+
+    # 2. С включённым фильтром студии те же самые посты полностью отсеиваются
     cfg = _make_test_config(tmp_path)
     db = DigestDB(cfg.db_path)
 
