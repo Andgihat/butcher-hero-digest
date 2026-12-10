@@ -49,7 +49,7 @@ def create_app(cfg: AppConfig | None = None, *, enable_scheduler: bool = True) -
     async def lifespan(_app: FastAPI):
         if enable_scheduler:
             scheduler.add_job(
-                lambda: run_digest_pipeline(config, db),
+                _run_in_background,
                 trigger="interval",
                 hours=24,
                 id="daily_digest",

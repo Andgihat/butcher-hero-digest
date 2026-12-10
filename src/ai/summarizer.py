@@ -208,7 +208,9 @@ class Summarizer:
         if resp is None:
             raise RuntimeError("Не удалось получить ответ от ИИ-провайдера.")
         low_text = resp.text.lower()
-        if resp.status_code == 429 or "resource_exhausted" in low_text or "quota" in low_text:
+        if resp.status_code == 429 or (
+            resp.status_code >= 400 and ("resource_exhausted" in low_text or "quota" in low_text)
+        ):
             raise QuotaExceededError(f"Квота ИИ-провайдера исчерпана (HTTP {resp.status_code}).")
         resp.raise_for_status()
         return resp.json()
